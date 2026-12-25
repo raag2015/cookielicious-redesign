@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookielicious — Artisanal Loaded Cookies, Perth</title>
+  <meta name="description" content="Small-batch, hand-baked loaded cookies crafted in Dianella, Perth. Thick, golden at the edges and loaded to the middle. Pickup, local delivery and Australia-wide express post." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23120D0A'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23CCA969' stroke-width='1.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23CCA969'%3EC%3C/text%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography: Cormorant Garamond & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Announcement Ribbon -->
+  <div class="announcement" role="status">
+    We&rsquo;re on a little break from <strong>25 Dec to 3 Jan</strong>, and again from <strong>14 to 24 Jan</strong>. Pre-orders for the next pickup are open.
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-mark" aria-label="Cookielicious home">
+        <svg class="brand-crest" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" stroke="#CCA969" stroke-width="1" />
+          <circle cx="24" cy="24" r="18.5" stroke="#CCA969" stroke-width="0.5" stroke-opacity="0.55" />
+          <path d="M29.8 17.5C28.3 16 26.2 15.2 23.8 15.2C18.8 15.2 15.2 19 15.2 24C15.2 29 18.8 32.8 23.8 32.8C26.3 32.8 28.4 31.9 30 30.2" stroke="#F7F2EA" stroke-width="1.3" stroke-linecap="round" />
+          <circle cx="31.5" cy="24" r="1.4" fill="#CCA969" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-wordmark__name">Cookielicious</span>
+          <span class="brand-wordmark__sub">Loaded Cookies &middot; Perth</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#counter" class="nav-link">Build a Box</a>
+        <a href="#more" class="nav-link">Pies &amp; More</a>
+        <a href="#gifts" class="nav-link">Gift Boxes</a>
+        <a href="#order" class="nav-link">How to Order</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="bag-trigger" id="headerBagBtn" type="button" aria-label="Open your box">
+          <span class="bag-trigger__label">Your box</span>
+          <span class="bag-trigger__sep">|</span>
+          <span class="tabular" id="headerBagTotal">A$0</span>
+          <span class="bag-trigger__count tabular" id="headerBagCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuOpen" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <line x1="3" y1="8" x2="21" y2="8" />
+            <line x1="3" y1="16" x2="21" y2="16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__top">
+      <span class="brand-wordmark__name">Cookielicious</span>
+      <button class="modal-close" id="mobileMenuClose" type="button" aria-label="Close navigation menu" style="color:#F7F2EA;border-color:rgba(247,242,234,0.22);">&times;</button>
+    </div>
+    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+      <a href="#menu" class="mobile-drawer__link">Menu <span>01</span></a>
+      <a href="#counter" class="mobile-drawer__link">Build a Box <span>02</span></a>
+      <a href="#more" class="mobile-drawer__link">Pies &amp; More <span>03</span></a>
+      <a href="#gifts" class="mobile-drawer__link">Gift Boxes <span>04</span></a>
+      <a href="#order" class="mobile-drawer__link">How to Order <span>05</span></a>
+      <a href="#about" class="mobile-drawer__link">About Cherise <span>06</span></a>
+    </nav>
+    <div class="mobile-drawer__foot">
+      Dianella, Perth &middot; Australia-wide Express Post
+    </div>
+  </aside>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION — 5-SLIDE EDITORIAL CAMPAIGN
+         ====================================================================== -->
+    <section class="hero" id="hero" aria-label="Signature cookies">
+      <div class="hero__media-stack" id="heroMediaStack">
+        <img src="images/hero-editorial.jpg" alt="Kinder Bueno Nutella loaded cookie broken open revealing molten hazelnut cream" class="hero__slide-img is-active" data-slide="0" />
+        <img src="images/cookie-pistachio.jpg" alt="Dubai Choc Pistachio cookie filled with crunchy kataifi and pistachio cream" class="hero__slide-img hero__slide-img--portrait" data-slide="1" />
+        <img src="images/cookie-biscoff.jpg" alt="Caramilk Biscoff cookie oozing caramelized Biscoff spread" class="hero__slide-img hero__slide-img--portrait" data-slide="2" />
+        <img src="images/cookie-cnc.jpg" alt="Cookies and Cream loaded cookie filled with soft Oreo cream" class="hero__slide-img hero__slide-img--portrait" data-slide="3" />
+        <img src="images/cookie-chip.jpg" alt="Classic Choc-Chip loaded cookie with melted milk chocolate chunks" class="hero__slide-img hero__slide-img--portrait" data-slide="4" />
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div class="hero__copy">
+          <div class="hero__tag" id="heroTag">01 &middot; Best-seller</div>
+          <h1 class="hero__title" id="heroTitle">Kinder Bueno Nutella</h1>
+          <p class="hero__desc" id="heroDesc">Our best-seller. Choc-chip vanilla dough with a Nutella and Kinder Bueno centre.</p>
+          <div class="hero__cta-row">
+            <button class="btn btn--gold" id="heroAddBtn" type="button">Add to my box</button>
+            <div class="hero__price tabular" id="heroPrice">
+              <span>Signature Original</span>
+              From A$8
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__footer">
+          <div class="hero__switcher" role="tablist" aria-label="Choose a signature cookie">
+            <button class="hero-tab is-active" role="tab" aria-selected="true" data-slide="0" type="button">
+              <span class="hero-tab__num tabular">01</span>
+              <span class="hero-tab__name">Kinder Bueno Nutella</span>
+            </button>
+            <button class="hero-tab" role="tab" aria-selected="false" data-slide="1" type="button">
+              <span class="hero-tab__num tabular">02</span>
+              <span class="hero-tab__name">Dubai Choc Pistachio</span>
+            </button>
+            <button class="hero-tab" role="tab" aria-selected="false" data-slide="2" type="button">
+              <span class="hero-tab__num tabular">03</span>
+              <span class="hero-tab__name">Caramilk Biscoff</span>
+            </button>
+            <button class="hero-tab" role="tab" aria-selected="false" data-slide="3" type="button">
+              <span class="hero-tab__num tabular">04</span>
+              <span class="hero-tab__name">Cookies &amp; Cream</span>
+            </button>
+            <button class="hero-tab" role="tab" aria-selected="false" data-slide="4" type="button">
+              <span class="hero-tab__num tabular">05</span>
+              <span class="hero-tab__name">Classic Choc-Chip</span>
+            </button>
+          </div>
+          <a href="#menu" class="hero__scroll" aria-label="Scroll to menu">
+            Scroll
+            <span class="hero__scroll-line"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee__group">
+          <span class="marquee__item">Loaded cookies</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Cookie pies</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Dubai choc brownies</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Cookie pods</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Gift boxes</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Gluten-free options</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Baked fresh in Perth</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Australia-wide express post</span><span class="marquee__diamond"></span>
+        </div>
+        <div class="marquee__group">
+          <span class="marquee__item">Loaded cookies</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Cookie pies</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Dubai choc brownies</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Cookie pods</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Gift boxes</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Gluten-free options</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Baked fresh in Perth</span><span class="marquee__diamond"></span>
+          <span class="marquee__item">Australia-wide express post</span><span class="marquee__diamond"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         SECTION 1 — THE PERMANENT FIVE (#menu)
+         ====================================================================== -->
+    <section class="collection" id="menu">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">Signature Collection</span>
+            <h2 class="section-title" style="margin-top:0.85rem;">The permanent <em>five</em></h2>
+          </div>
+          <div class="section-header__meta">
+            <p class="section-lead">Thick, golden at the edges and loaded right to the middle. These five are always in the cabinet, with a new line-up of specials every month.</p>
+            <div class="spec-ledger tabular">
+              <span><strong>Original</strong> ~170g, from A$8</span>
+              <span><strong>Mini</strong> ~85g, A$4.50</span>
+              <span><strong>Gluten-free</strong> from A$8.50</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="collection-grid" id="menuGrid">
+          <!-- Populated dynamically from single source of truth in app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2 — INTERACTIVE BOX ATELIER (#counter)
+         ====================================================================== -->
+    <section class="atelier" id="counter">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">The Tasting Counter</span>
+            <h2 class="section-title" style="margin-top:0.85rem;">Fill your box <em>at the counter</em></h2>
+          </div>
+          <div class="section-header__meta">
+            <p class="section-lead">Tap a cookie in the cabinet and it goes straight into your box. Your total adds up on the box button at the top of the page, and the box rules for pickup, delivery and postage check themselves.</p>
+          </div>
+        </div>
+
+        <div class="atelier-layout">
+          <div>
+            <div class="atelier-toolbar">
+              <div class="segment-control" role="radiogroup" aria-label="Cookie size">
+                <button class="segment-btn is-active" type="button" role="radio" aria-checked="true" data-size="original">Original &middot; ~170g</button>
+                <button class="segment-btn" type="button" role="radio" aria-checked="false" data-size="mini">Mini &middot; ~85g (A$4.50)</button>
+              </div>
+              <span class="atelier-hint">Prices update live as you switch sizes</span>
+            </div>
+
+            <div class="atelier-group-label">Signature Cookies</div>
+            <div class="cabinet-grid" id="cabinetCookies"></div>
+
+            <div class="atelier-group-label">Pies, Brownies &amp; Pods</div>
+            <div class="cabinet-grid" id="cabinetExtras"></div>
+          </div>
+
+          <!-- Sticky Signature Box Ledger -->
+          <aside class="box-ledger" aria-label="Your selected box">
+            <div class="box-ledger__head">
+              <h3 class="box-ledger__title">Your Box</h3>
+              <span class="box-ledger__count tabular" id="trayCountLabel">0 pieces</span>
+            </div>
+
+            <div class="box-tray" id="boxTray">
+              <div class="box-tray__empty">
+                <strong>Your box is empty</strong>
+                <span>Tap a cookie in the cabinet to start your box.</span>
+              </div>
+            </div>
+
+            <span class="fulfil-label">How it gets to you &middot; pickup is in Dianella</span>
+            <div class="fulfil-group" role="radiogroup" aria-label="Fulfilment method">
+              <button class="fulfil-btn is-active" type="button" role="radio" aria-checked="true" data-fulfil="pickup">Pickup</button>
+              <button class="fulfil-btn" type="button" role="radio" aria-checked="false" data-fulfil="delivery">Delivery</button>
+              <button class="fulfil-btn" type="button" role="radio" aria-checked="false" data-fulfil="postage">Express Post</button>
+            </div>
+
+            <div class="box-status" id="boxStatus" aria-live="polite">
+              Pickup starts at 3 originals, 6 minis or pods, or 1 cookie pie.
+            </div>
+
+            <div class="box-ledger__total">
+              <span>Estimated Subtotal</span>
+              <strong class="tabular" id="traySubtotal">A$0</strong>
+            </div>
+
+            <div class="box-ledger__actions">
+              <button class="btn btn--gold btn--full" id="wrapBoxBtn" type="button">Wrap my box</button>
+              <button class="box-clear-btn" id="clearBoxBtn" type="button" disabled>Empty the box</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3 — PIES, BROWNIES & LITTLE EXTRAS (#more)
+         ====================================================================== -->
+    <section class="extras" id="more">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">Beyond the Cookie</span>
+            <h2 class="section-title" style="margin-top:0.85rem;">Pies, brownies &amp; <em>little extras</em></h2>
+          </div>
+          <div class="section-header__meta">
+            <p class="section-lead">For birthdays, for sharing, or for when one cookie simply isn&rsquo;t enough.</p>
+          </div>
+        </div>
+
+        <div class="extras-grid">
+          <article class="extra-card reveal">
+            <div class="extra-card__media">
+              <img src="images/extra-pie.jpg" alt="Large deep-dish loaded chocolate chip cookie pie with molten centre" />
+            </div>
+            <div class="extra-card__meta">
+              <h3 class="extra-card__title">Large cookie pie</h3>
+              <span class="extra-card__price tabular">A$90 &ndash; 115</span>
+            </div>
+            <p class="extra-card__desc">23cm across and 5.5cm deep, serves about 12. A birthday or celebration alternative to a cake. Gluten-free available.</p>
+            <div>
+              <button class="btn btn--link" type="button" data-quick-add="pie">Add a slice (A$20) to box</button>
+            </div>
+          </article>
+
+          <article class="extra-card reveal reveal-delay-1">
+            <div class="extra-card__media">
+              <img src="images/extra-brownie.jpg" alt="Dubai chocolate brownie slab topped with pistachio cream and kataifi" />
+            </div>
+            <div class="extra-card__meta">
+              <h3 class="extra-card__title">Dubai choc brownie slab</h3>
+              <span class="extra-card__price tabular">A$65</span>
+            </div>
+            <p class="extra-card__desc">27 &times; 17cm, whole or cut into 8 to 10 slices, topped with pistachio cream and kataifi.</p>
+            <div>
+              <button class="btn btn--link" type="button" data-quick-add="brownie">Add a slice (A$9.50) to box</button>
+            </div>
+          </article>
+
+          <article class="extra-card reveal reveal-delay-2">
+            <div class="extra-card__media">
+              <img src="images/extra-pod.jpg" alt="Mini baked cookie pods filled with Nutella, pistachio and Biscoff" />
+            </div>
+            <div class="extra-card__meta">
+              <h3 class="extra-card__title">Cookie pods</h3>
+              <span class="extra-card__price tabular">A$4.50 each</span>
+            </div>
+            <p class="extra-card__desc">Little cookie cups filled with hazelnut, Nutella, Dubai pistachio, peanut butter, pistachio or Biscoff.</p>
+            <div>
+              <button class="btn btn--link" type="button" data-quick-add="pod">Add a pod (A$4.50) to box</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4 — THE ART OF GIFTING (#gifts)
+         ====================================================================== -->
+    <section class="gifting" id="gifts">
+      <div class="container">
+        <div class="gifting-grid">
+          <div class="gifting__media reveal">
+            <div class="gifting__frame">
+              <img src="images/gift-box.jpg" alt="Luxury blush-champagne Cookielicious gift box tied with chocolate satin ribbon" />
+            </div>
+          </div>
+
+          <div class="gifting__body reveal reveal-delay-1">
+            <span class="eyebrow eyebrow--light">The Art of Gifting</span>
+            <h2 class="section-title section-title--light gifting__title">A gift box, <em>ready to give</em></h2>
+            <p class="section-lead section-lead--light">Cookies with chocolates and lollies, packed and tied with a ribbon. Pick any mix from the menu and add a topper for the occasion.</p>
+
+            <div class="gift-table tabular">
+              <div class="gift-row">
+                <span class="gift-row__label">2 originals</span>
+                <span class="gift-row__price">A$24</span>
+                <span class="gift-row__alt">or 4 minis</span>
+                <span class="gift-row__price">A$26</span>
+              </div>
+              <div class="gift-row">
+                <span class="gift-row__label">4 originals</span>
+                <span class="gift-row__price">A$42</span>
+                <span class="gift-row__alt">or 8 minis</span>
+                <span class="gift-row__price">A$45</span>
+              </div>
+              <div class="gift-row">
+                <span class="gift-row__label">6 originals</span>
+                <span class="gift-row__price">A$58</span>
+                <span class="gift-row__alt">or 12 minis</span>
+                <span class="gift-row__price">A$64</span>
+              </div>
+              <div class="gift-row">
+                <span class="gift-row__label">8 originals</span>
+                <span class="gift-row__price">A$74</span>
+                <span class="gift-row__alt">or 16 minis</span>
+                <span class="gift-row__price">A$80</span>
+              </div>
+            </div>
+
+            <p class="gifting__note">Toppers say happy birthday, happy anniversary or merry Christmas, +A$2.</p>
+
+            <a href="#counter" class="btn btn--gold">Build a gift box</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5 — STRAIGHT FROM THE DMs (REVIEWS)
+         ====================================================================== -->
+    <section class="reviews" aria-label="Customer reviews">
+      <div class="container">
+        <div class="reviews-spotlight reveal">
+          <span class="eyebrow eyebrow--center">Straight from the DMs</span>
+          <blockquote class="reviews-spotlight__quote" id="spotlightQuote">&ldquo;the best cookies I have ever eaten&rdquo;</blockquote>
+          <p class="reviews-spotlight__attr">Customer messages shared on the Cookielicious Instagram</p>
+          <div class="reviews-dots" id="reviewDots" role="tablist" aria-label="Featured reviews"></div>
+        </div>
+      </div>
+
+      <div class="quotes-strip" aria-hidden="true">
+        <div class="quotes-row">
+          <div class="quotes-track" id="quotesTrackTop"></div>
+        </div>
+        <div class="quotes-row">
+          <div class="quotes-track quotes-track--reverse" id="quotesTrackBottom"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6 — HOW TO ORDER, DELIVERY, MARKETS & CLOSING DATES (#order)
+         ====================================================================== -->
+    <section class="ordering" id="order">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">Ordering &amp; Dispatch</span>
+            <h2 class="section-title" style="margin-top:0.85rem;">How to <em>order</em></h2>
+          </div>
+          <div class="section-header__meta">
+            <p class="section-lead">Every order is baked fresh for you, so pre-orders come with a small deposit.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid reveal">
+          <div class="step-item">
+            <span class="step-item__num">I.</span>
+            <h3 class="step-item__title">Choose your cookies</h3>
+            <p class="step-item__copy">Mix any flavours from the menu, originals or minis.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-item__num">II.</span>
+            <h3 class="step-item__title">Pick how it reaches you</h3>
+            <p class="step-item__copy">Pickup, local delivery or express post, and your date.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-item__num">III.</span>
+            <h3 class="step-item__title">Pay the deposit</h3>
+            <p class="step-item__copy">Your spot in the oven is held, and you&rsquo;re done.</p>
+          </div>
+        </div>
+
+        <div class="fulfilment-grid reveal tabular">
+          <article class="fulfil-card">
+            <div class="fulfil-card__top">
+              <h3 class="fulfil-card__title">Pickup in Dianella</h3>
+              <span class="fulfil-card__fee">Free</span>
+            </div>
+            <p class="fulfil-card__desc">At least 3 originals, 6 minis or pods, or 1 cookie pie.</p>
+          </article>
+          <article class="fulfil-card">
+            <div class="fulfil-card__top">
+              <h3 class="fulfil-card__title">Local delivery</h3>
+              <span class="fulfil-card__fee">A$5 &ndash; 15</span>
+            </div>
+            <p class="fulfil-card__desc">Up to 10km. Originals in packs of 4, 6 or 8+, minis and pods in packs of 8, 12 or 16+.</p>
+          </article>
+          <article class="fulfil-card">
+            <div class="fulfil-card__top">
+              <h3 class="fulfil-card__title">Australia-wide express post</h3>
+              <span class="fulfil-card__fee">A$15</span>
+            </div>
+            <p class="fulfil-card__desc">Same packs as delivery, sent express so they arrive soft and fresh.</p>
+          </article>
+        </div>
+
+        <div class="schedule-split reveal">
+          <div>
+            <h3 class="schedule-heading">Find us at Perth markets</h3>
+            <div class="market-row">
+              <strong>Canning Vale Weekend Markets</strong>
+              <span>Sundays, 7am &ndash; 1pm</span>
+            </div>
+            <div class="market-row">
+              <strong>Perth Makers Market</strong>
+              <span>Twilight markets at Burswood Park</span>
+            </div>
+            <div class="market-row">
+              <strong>Kyilla Twilight Markets</strong>
+              <span>North Perth</span>
+            </div>
+            <p class="schedule-note">Each market has its own menu and a market exclusive. Market dates are posted on Instagram.</p>
+          </div>
+
+          <aside class="closure-box">
+            <span class="eyebrow" style="margin-bottom:0.85rem;">Closing Dates</span>
+            <div class="closure-item">
+              <span class="closure-item__date tabular">25 Dec &ndash; 3 Jan</span>
+              <span class="closure-item__label">Christmas break</span>
+            </div>
+            <div class="closure-item">
+              <span class="closure-item__date tabular">14 &ndash; 24 Jan</span>
+              <span class="closure-item__label">Summer break</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7 — CATERING & PRIVATE EVENTS
+         ====================================================================== -->
+    <section class="catering" aria-label="Events and catering">
+      <img src="images/catering-spread.jpg" alt="Candlelit marble dessert table stacked with brushed brass stands of artisanal cookies" class="catering__bg" />
+      <div class="catering__scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="catering__inner reveal">
+          <span class="eyebrow eyebrow--light">Events &amp; Celebrations</span>
+          <h2 class="section-title section-title--light catering__title">Cookies for <em>the whole party</em></h2>
+          <p class="catering__copy">Birthdays, weddings and corporate events, with full-size and mini cookies, individual packaging and gluten-free options.</p>
+          <button class="btn btn--gold" id="openCateringBtn" type="button">Ask about catering</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 8 — ABOUT CHERISE (#about)
+         ====================================================================== -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about__media reveal">
+            <div class="about__img-wrap">
+              <img src="images/baker-portrait.jpg" alt="Cherise, the baker behind Cookielicious, holding a tray of freshly baked cookies" />
+            </div>
+            <div class="about__caption">
+              <span>Dianella, Perth</span>
+              <span>Small-batch Atelier</span>
+            </div>
+          </div>
+
+          <div class="about__body reveal reveal-delay-1">
+            <span class="eyebrow">The Baker</span>
+            <h2 class="section-title" style="margin-top:0.9rem;">Hi, I&rsquo;m <em>Cherise</em></h2>
+            <p>I&rsquo;m the baker behind Cookielicious. Every cookie is baked by hand, in small batches, in Dianella. I make them thick and soft, with a crisp golden edge, and I never hold back on the filling.</p>
+            <p>The menu is five cookies you can always count on, plus a new line-up of specials each month. Some of them only ever appear at the markets, so come and say hello.</p>
+            <div class="about__signature">
+              Cherise
+              <span>Founder &amp; Head Baker &middot; Cookielicious</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 9 — GOOD TO KNOW (FAQ)
+         ====================================================================== -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="reveal">
+            <span class="eyebrow">Good to Know</span>
+            <h2 class="section-title" style="margin-top:0.9rem;margin-bottom:1.15rem;">Care, allergens &amp; <em>questions</em></h2>
+            <p class="section-lead">Everything you need before placing your pre-order or warming up your first box.</p>
+          </div>
+          <div class="faq-list reveal reveal-delay-1" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CLOSING CALL-TO-ACTION
+         ====================================================================== -->
+    <section class="closing">
+      <div class="container reveal">
+        <svg class="closing__crest" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" stroke="#CCA969" stroke-width="0.9" />
+          <circle cx="32" cy="32" r="24" stroke="#CCA969" stroke-width="0.5" stroke-opacity="0.5" />
+          <path d="M39.5 23.2C37.5 21.1 34.8 20 31.6 20C25 20 20.2 25.1 20.2 32C20.2 38.9 25 44 31.6 44C35 44 37.8 42.8 39.8 40.5" stroke="#F7F2EA" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="42" cy="32" r="1.8" fill="#CCA969" />
+        </svg>
+        <span class="eyebrow eyebrow--light eyebrow--center">Baked Fresh in Perth</span>
+        <h2 class="closing__title">Loaded to <em>the middle.</em></h2>
+        <a href="#counter" class="btn btn--gold">Start my box</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">Cookielicious</div>
+          <p class="footer-tagline">Freshly baked loaded cookies &amp; more. Pickup in Dianella, Perth &middot; Australia-wide express post.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#menu">The Permanent Five</a>
+            <a href="#counter">Build Your Box</a>
+            <a href="#more">Pies, Brownies &amp; Pods</a>
+            <a href="#gifts">Gift Boxes</a>
+            <a href="#order">How to Order</a>
+            <a href="#about">About Cherise</a>
+          </nav>
+        </div>
+        <div>
+          <h4 class="footer-heading">Follow &amp; Connect</h4>
+          <div class="footer-links">
+            <a href="https://www.instagram.com/cookieliciousperth/" target="_blank" rel="noopener noreferrer">Instagram @cookieliciousperth &nearr;</a>
+            <span>Dianella, Western Australia</span>
+            <span>Pre-orders open year-round</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Cookielicious Perth &middot; Concept redesign</span>
+        <span>Editorial concept website. Product photos are concept imagery and orders are not live.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Modal Backdrop -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+
+  <!-- Slide-Over Order & Ribbon-Wrap Drawer -->
+  <aside class="drawer" id="boxDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading" aria-hidden="true">
+    <div class="drawer__head">
+      <h2 id="drawerHeading">Your box is wrapped</h2>
+      <button class="modal-close" id="closeDrawerBtn" type="button" aria-label="Close your box">&times;</button>
+    </div>
+
+    <div class="drawer__body" id="drawerBody">
+      <!-- Rendered dynamically by app.js -->
+    </div>
+
+    <div class="drawer__foot" id="drawerFoot">
+      <button class="btn btn--dark btn--full" id="submitOrderBtn" type="button">Pay deposit and send pre-order</button>
+      <p class="concept-note">Concept only. On the live site this sends Cherise your order and takes the deposit.</p>
+    </div>
+  </aside>
+
+  <!-- Quick-View Atelier Tasting Modal -->
+  <div class="dialog" id="quickViewDialog" role="dialog" aria-modal="true" aria-labelledby="qvTitle" aria-hidden="true">
+    <div id="quickViewContent"></div>
+  </div>
+
+  <!-- Catering Inquiry Modal -->
+  <div class="dialog dialog--narrow" id="cateringDialog" role="dialog" aria-modal="true" aria-labelledby="cateringTitle" aria-hidden="true">
+    <div class="catering-modal__head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:0.5rem;">Private Events</span>
+        <h2 id="cateringTitle">Ask about catering</h2>
+      </div>
+      <button class="modal-close" id="closeCateringBtn" type="button" aria-label="Close catering inquiry">&times;</button>
+    </div>
+    <div class="catering-modal__body" id="cateringBody">
+      <form id="cateringForm" class="form-stack">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="catEvent">Event type</label>
+            <select id="catEvent" required>
+              <option value="Birthday">Birthday celebration</option>
+              <option value="Wedding">Wedding dessert bar</option>
+              <option value="Corporate">Corporate event</option>
+              <option value="Other">Other occasion</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="catGuests">Approx. guests</label>
+            <input id="catGuests" type="number" min="10" placeholder="e.g. 60" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="catDate">Event date</label>
+          <input id="catDate" type="date" required />
+        </div>
+        <div class="field">
+          <label>Preferences</label>
+          <div class="checkbox-row">
+            <label><input type="checkbox" value="Full-size" checked /> Full-size</label>
+            <label><input type="checkbox" value="Mini" /> Mini cookies</label>
+            <label><input type="checkbox" value="Individual packaging" /> Individual packaging</label>
+            <label><input type="checkbox" value="Gluten-free options" /> Gluten-free options</label>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="catName">Your name</label>
+            <input id="catName" type="text" placeholder="Full name" required />
+          </div>
+          <div class="field">
+            <label for="catContact">Mobile or email</label>
+            <input id="catContact" type="text" placeholder="How to reach you" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="catNote">Event details</label>
+          <textarea id="catNote" rows="3" placeholder="Tell Cherise about flavours, themes or timing"></textarea>
+        </div>
+        <button class="btn btn--dark btn--full" type="submit">Send catering inquiry</button>
+        <p class="concept-note">Concept demo — inquiries are previewed locally and not transmitted.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
